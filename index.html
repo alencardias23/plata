@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LA PLATA — Tributo Charlie Brown Jr. | Desde 2013</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Oswald (Display Urbano/Rock), Inter (Leitura) & JetBrains Mono (Detalhes técnicos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Ancoragem do CSS3 externo -->
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        silver: {
+                            100: '#F8FAFC',
+                            200: '#E2E8F0',
+                            300: '#CBD5E1',
+                            400: '#94A3B8',
+                            500: '#64748B',
+                        },
+                        obsidian: {
+                            950: '#070709',
+                            900: '#0E0F13',
+                            800: '#16181F',
+                            700: '#222530',
+                        },
+                        blood: {
+                            500: '#EF4444',
+                            600: '#DC2626',
+                            700: '#B91C1C',
+                            800: '#991B1B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased selection:bg-blood-600 selection:text-white">
+
+    <!-- ==================== NAVEGAÇÃO FIXA GLASSMORPHISM ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b border-white/0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logotipo Oficial LA PLATA (Branco) -->
+                <a href="#inicio" class="group flex items-center focus:outline-none">
+                    <img src="La Plata Logo Branco.png" 
+                         alt="Logo Oficial Banda La Plata — Tributo Charlie Brown Jr." 
+                         class="h-11 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_2px_12px_rgba(220,38,38,0.35)]">
+                </a>
+
+                <!-- Links Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="text-xs font-semibold uppercase tracking-[0.2em] text-silver-200 hover:text-white transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-blood-600 hover:after:w-full after:transition-all after:duration-300">Início</a>
+                    <a href="#historia" class="text-xs font-semibold uppercase tracking-[0.2em] text-silver-200 hover:text-white transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-blood-600 hover:after:w-full after:transition-all after:duration-300">A Banda</a>
+                    <a href="#portfolio" class="text-xs font-semibold uppercase tracking-[0.2em] text-silver-200 hover:text-white transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-blood-600 hover:after:w-full after:transition-all after:duration-300">Trajetória</a>
+                    <a href="#integrantes" class="text-xs font-semibold uppercase tracking-[0.2em] text-silver-200 hover:text-white transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-blood-600 hover:after:w-full after:transition-all after:duration-300">Integrantes</a>
+                    <a href="#galeria" class="text-xs font-semibold uppercase tracking-[0.2em] text-silver-200 hover:text-white transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-blood-600 hover:after:w-full after:transition-all after:duration-300">Galeria</a>
+                    <a href="#contato" class="text-xs font-semibold uppercase tracking-[0.2em] text-silver-200 hover:text-white transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-blood-600 hover:after:w-full after:transition-all after:duration-300">Contato</a>
+                </nav>
+
+                <!-- CTA Contratação Direta WhatsApp + Botão Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="#" target="_blank" rel="noopener" class="js-whatsapp-booking hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold uppercase tracking-[0.18em] transition-all duration-300 shadow-[0_0_25px_rgba(16,185,129,0.35)]">
+                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                        Contratar Show
+                    </a>
+
+                    <button id="mobile-menu-btn" aria-label="Abrir menu" class="md:hidden p-2.5 rounded-xl bg-white/10 border border-white/15 text-white hover:bg-white/20 transition">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-obsidian-950/95 backdrop-blur-2xl border-b border-white/10 px-6 py-6 space-y-4">
+            <a href="#inicio" onclick="closeMobileMenu()" class="block text-sm font-semibold uppercase tracking-[0.2em] text-silver-200 hover:text-white py-2">Início</a>
+            <a href="#historia" onclick="closeMobileMenu()" class="block text-sm font-semibold uppercase tracking-[0.2em] text-silver-200 hover:text-white py-2">A Banda</a>
+            <a href="#portfolio" onclick="closeMobileMenu()" class="block text-sm font-semibold uppercase tracking-[0.2em] text-silver-200 hover:text-white py-2">Trajetória</a>
+            <a href="#integrantes" onclick="closeMobileMenu()" class="block text-sm font-semibold uppercase tracking-[0.2em] text-silver-200 hover:text-white py-2">Integrantes</a>
+            <a href="#galeria" onclick="closeMobileMenu()" class="block text-sm font-semibold uppercase tracking-[0.2em] text-silver-200 hover:text-white py-2">Galeria</a>
+            <a href="#" target="_blank" rel="noopener" onclick="closeMobileMenu()" class="js-whatsapp-booking block text-sm font-semibold uppercase tracking-[0.2em] text-emerald-400 hover:text-emerald-300 py-2">Contratar no WhatsApp</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO CAROUSEL EM TELA CHEIA ==================== -->
+    <section id="inicio" class="relative w-full h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
+        
+        <!-- Slides Oficiais da Banda Completa -->
+        <div id="hero-carousel" class="absolute inset-0 w-full h-full">
+            <div class="carousel-slide active" data-caption="INDAIATUBA - SP • DESDE 2013 MANTENDO O LEGADO VIVO">
+                <img src="L (91).jpg" 
+                     onerror="this.src='https://placehold.co/1920x1080/0E0F13/F8FAFC?text=LA+PLATA+-+TRIBUTO+CBJR'"
+                     alt="Banda La Plata completa em estúdio escuro vestindo camiseta Charlie Brown Jr." 
+                     class="carousel-image">
+            </div>
+
+            <div class="carousel-slide" data-caption="MAIS DE 12 ANOS DE ESTRADA • ROCK, SKATE & EMOÇÃO">
+                <img src="L (45).jpg" 
+                     onerror="this.src='https://placehold.co/1920x1080/16181F/F8FAFC?text=SKATE+ROCK+%26+ATITUDE'"
+                     alt="Banda La Plata completa com atitude urbana e skate" 
+                     class="carousel-image">
+            </div>
+
+            <div class="carousel-slide" data-caption="CELEBRANDO A HISTÓRIA DE CHORÃO & CHAMPIGNON">
+                <img src="L (52)_(2).jpg" 
+                     onerror="this.src='https://placehold.co/1920x1080/070709/F8FAFC?text=LEGADO+CHARLIE+BROWN+JR'"
+                     alt="Banda La Plata em sessão oficial de estúdio" 
+                     class="carousel-image">
+            </div>
+        </div>
+
+        <!-- Gradientes e Vinheta -->
+        <div class="absolute inset-0 z-10 bg-gradient-to-b from-obsidian-950/80 via-obsidian-950/45 to-obsidian-950 pointer-events-none"></div>
+        <div class="absolute inset-0 z-10 bg-[radial-gradient(circle_at_center,transparent_15%,rgba(7,7,9,0.86)_100%)] pointer-events-none"></div>
+        <div class="absolute inset-0 z-10 urban-grid pointer-events-none"></div>
+
+        <!-- Conteúdo Central do Hero com Logo Oficial Branca -->
+        <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center mt-10">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-obsidian-950/70 border border-blood-600/50 backdrop-blur-md mb-6 shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-blood-500 animate-ping"></span>
+                <span id="slide-caption" class="font-mono text-[10px] sm:text-xs tracking-[0.22em] text-silver-100 uppercase">
+                    INDAIATUBA - SP • DESDE 2013 MANTENDO O LEGADO VIVO
+                </span>
+            </div>
+
+            <!-- Logo Oficial em Destaque no Hero -->
+            <h1 class="sr-only">LA PLATA — Tributo Charlie Brown Jr.</h1>
+            <div class="w-full max-w-xl sm:max-w-2xl px-2 flex justify-center">
+                <img src="La Plata Logo Branco.png" 
+                     alt="La Plata — Tributo Charlie Brown Jr." 
+                     class="w-full h-auto object-contain drop-shadow-[0_14px_34px_rgba(0,0,0,0.95)]">
+            </div>
+
+            <p class="mt-6 max-w-2xl text-sm sm:text-lg text-silver-200 font-light leading-relaxed">
+                Levando adiante o legado da maior banda de rock do Brasil. Energia, fidelidade musical e emoção conectando gerações através dos maiores sucessos do Charlie Brown Jr.
+            </p>
+
+            <!-- Botões de Ação Diretos -->
+            <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+                <a href="#historia" class="w-full sm:w-auto group inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-blood-600 hover:bg-blood-700 text-white font-bold text-xs sm:text-sm uppercase tracking-[0.2em] transition-all duration-300 shadow-[0_0_35px_rgba(220,38,38,0.45)] hover:scale-[1.03]">
+                    <i data-lucide="flame" class="w-4 h-4"></i>
+                    Conheça Nossa História
+                </a>
+
+              <!-- <a href="#" target="_blank" rel="noopener" class="js-whatsapp-booking w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-emerald-600/90 hover:bg-emerald-500 text-white border border-emerald-400/30 backdrop-blur-md font-bold text-xs sm:text-sm uppercase tracking-[0.2em] transition-all duration-300 shadow-[0_0_30px_rgba(16,185,129,0.35)]">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    Chamar no WhatsApp
+                </a> -->
+            </div>
+        </div>
+
+        <!-- Setas de Navegação do Carrossel -->
+        <button id="prev-slide" aria-label="Foto anterior" class="hidden sm:flex absolute left-6 lg:left-10 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-obsidian-950/60 hover:bg-blood-600 border border-white/20 backdrop-blur-md items-center justify-center text-white transition-all duration-300">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <button id="next-slide" aria-label="Próxima foto" class="hidden sm:flex absolute right-6 lg:right-10 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-obsidian-950/60 hover:bg-blood-600 border border-white/20 backdrop-blur-md items-center justify-center text-white transition-all duration-300">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Barra Inferior do Hero -->
+        <div class="absolute bottom-8 left-0 right-0 z-20 max-w-7xl mx-auto px-6 flex items-center justify-between">
+            <div class="font-mono text-xs tracking-widest text-silver-300 bg-obsidian-950/60 px-3 py-1.5 rounded-full border border-white/10 backdrop-blur-md">
+                <span id="slide-current-num" class="text-white font-bold">01</span> / 03
+            </div>
+
+            <div id="carousel-indicators" class="flex items-center gap-2.5">
+                <button data-index="0" aria-label="Ir para foto 1" class="indicator-btn h-1.5 w-10 rounded-full bg-blood-600 transition-all duration-500"></button>
+                <button data-index="1" aria-label="Ir para foto 2" class="indicator-btn h-1.5 w-4 rounded-full bg-white/35 hover:bg-white/70 transition-all duration-500"></button>
+                <button data-index="2" aria-label="Ir para foto 3" class="indicator-btn h-1.5 w-4 rounded-full bg-white/35 hover:bg-white/70 transition-all duration-500"></button>
+            </div>
+
+            <a href="#historia" class="hidden sm:flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-silver-300 hover:text-white transition-colors">
+                <span>Role para ver</span>
+                <i data-lucide="arrow-down" class="w-3.5 h-3.5 text-blood-500 animate-bounce"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO: HISTÓRIA, MISSÃO & OBJETIVO ==================== -->
+    <section id="historia" class="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-white/10 bg-obsidian-950">
+        <div class="absolute top-1/3 left-0 w-[420px] h-[420px] bg-blood-600/[0.06] rounded-full blur-[130px] pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto space-y-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center reveal">
+                
+                <!-- Coluna Esquerda: História Oficial da La Plata + Monograma 2013 -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-lg">
+                            <img src="bb7319b4-d1a6-4bfd-b164-b34b34955042.png" alt="Monograma La Plata 2013" class="w-full h-full object-contain">
+                        </div>
+                        <div>
+                            <span class="font-mono text-xs uppercase tracking-[0.28em] text-blood-500 block">TRIBUTO CBJR • DESDE 2013</span>
+                            <span class="font-mono text-[11px] text-silver-400">Indaiatuba - SP</span>
+                        </div>
+                    </div>
+
+                    <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-white leading-[1.05]">
+                        Paixão em comum que atravessa gerações.
+                    </h2>
+
+                    <div class="space-y-4 text-silver-300 text-base leading-relaxed font-light">
+                        <p>
+                            A <strong class="text-white font-semibold">Banda La Plata</strong> dedica-se desde <strong class="text-white font-semibold">2013</strong> a manter viva a memória do <strong class="text-white font-semibold">Charlie Brown Jr.</strong> e de seus integrantes eternos, <strong class="text-white font-semibold">Chorão e Champignon</strong>, levando adiante o legado da maior banda de rock do Brasil.
+                        </p>
+                        <p>
+                            Original de <strong class="text-white font-semibold">Indaiatuba - SP</strong>, seus músicos compartilham a mesma influência que o CBJr teve desde o início de suas jornadas na música. Prezando pela extrema qualidade e profissionalismo, a banda proporciona aos fãs — inclusive à nova geração que não pôde vê-los ao vivo — a emoção única de cantar os maiores sucessos que marcaram os anos 90 e 2000.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/10">
+                        <div>
+                            <span class="block font-display font-bold text-2xl sm:text-3xl text-white">2013</span>
+                            <span class="font-mono text-[11px] uppercase tracking-wider text-silver-400">Ano de Fundação</span>
+                        </div>
+                        <div>
+                            <span class="block font-display font-bold text-2xl sm:text-3xl text-blood-500">+12 Anos</span>
+                            <span class="font-mono text-[11px] uppercase tracking-wider text-silver-400">De Estrada & Palco</span>
+                        </div>
+                        <div>
+                            <span class="block font-display font-bold text-2xl sm:text-3xl text-white">20 Mil</span>
+                            <span class="font-mono text-[11px] uppercase tracking-wider text-silver-400">Público Recorde</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Repertório -->
+                <div class="lg:col-span-6">
+                    <div class="rounded-3xl bg-obsidian-900/90 border border-white/10 p-6 sm:p-8 shadow-2xl backdrop-blur-xl">
+                        <div class="flex items-center justify-between pb-5 border-b border-white/10">
+                            <div>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.28em] text-blood-500 block">SHOWS INESQUECÍVEIS</span>
+                                <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase text-white mt-0.5">
+                                    Clássicos no Repertório
+                                </h3>
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl bg-blood-600/15 border border-blood-600/40 flex items-center justify-center text-blood-500">
+                                <i data-lucide="list-music" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-silver-400 mt-4 mb-5">
+                            Tocando os principais sucessos que embalaram gerações desde os anos 90 com originalidade e fidelidade:
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div class="flex items-center gap-3 p-3 rounded-xl bg-obsidian-950/80 border border-white/5 hover:border-blood-600/40 transition">
+                                <span class="font-mono text-xs font-bold text-blood-500">01</span>
+                                <span class="text-sm font-medium text-silver-100">Zóio de Lula</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-xl bg-obsidian-950/80 border border-white/5 hover:border-blood-600/40 transition">
+                                <span class="font-mono text-xs font-bold text-blood-500">02</span>
+                                <span class="text-sm font-medium text-silver-100">Proibida Pra Mim</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-xl bg-obsidian-950/80 border border-white/5 hover:border-blood-600/40 transition">
+                                <span class="font-mono text-xs font-bold text-blood-500">03</span>
+                                <span class="text-sm font-medium text-silver-100">Papo Reto</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-xl bg-obsidian-950/80 border border-white/5 hover:border-blood-600/40 transition">
+                                <span class="font-mono text-xs font-bold text-blood-500">04</span>
+                                <span class="text-sm font-medium text-silver-100">Lugar ao Sol</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-xl bg-obsidian-950/80 border border-white/5 hover:border-blood-600/40 transition">
+                                <span class="font-mono text-xs font-bold text-blood-500">05</span>
+                                <span class="text-sm font-medium text-silver-100">Dias de Luta, Dias de Glória</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-xl bg-obsidian-950/80 border border-white/5 hover:border-blood-600/40 transition">
+                                <span class="font-mono text-xs font-bold text-blood-500">06</span>
+                                <span class="text-sm font-medium text-silver-100">Só os Loucos Sabem</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-xl bg-obsidian-950/80 border border-white/5 hover:border-blood-600/40 transition">
+                                <span class="font-mono text-xs font-bold text-blood-500">07</span>
+                                <span class="text-sm font-medium text-silver-100">Rubão, o Dono do Mundo</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-xl bg-obsidian-950/80 border border-white/5 hover:border-blood-600/40 transition">
+                                <span class="font-mono text-xs font-bold text-blood-500">08</span>
+                                <span class="text-sm font-medium text-silver-100">Céu Azul</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Cards: Nossa Missão & Nosso Objetivo -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+                <div class="p-8 rounded-3xl bg-obsidian-900/70 border border-white/10 hover:border-blood-600/50 transition">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-blood-600/15 border border-blood-600/40 flex items-center justify-center text-blood-500">
+                            <i data-lucide="compass" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl uppercase tracking-wide text-white">Nossa Missão</h3>
+                    </div>
+                    <p class="text-silver-300 text-sm sm:text-base font-light leading-relaxed">
+                        Transmitir as mensagens positivas do Charlie Brown Jr., mantendo viva a história e memória da banda e prezando pela originalidade e fidelidade na execução de cada música.
+                    </p>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-obsidian-900/70 border border-white/10 hover:border-blood-600/50 transition">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-blood-600/15 border border-blood-600/40 flex items-center justify-center text-blood-500">
+                            <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl uppercase tracking-wide text-white">Nosso Objetivo</h3>
+                    </div>
+                    <p class="text-silver-300 text-sm sm:text-base font-light leading-relaxed">
+                        Emocionar e tocar o coração de todos os fãs de CBJr através de uma homenagem feita com respeito e humildade, não deixando morrer a essência e a positividade que a banda sempre transmitiu.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO: PORTFÓLIO DE PALCO & FORMATOS ==================== -->
+    <section id="portfolio" class="relative py-24 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-white/10 bg-obsidian-900/40">
+        <div class="max-w-6xl mx-auto space-y-14 reveal">
+            
+            <!-- Destaques Históricos + Logo Oficial Preta em Selo Claro -->
+            <div class="rounded-3xl bg-gradient-to-br from-obsidian-900 via-obsidian-950 to-obsidian-900 border border-blood-600/30 p-8 sm:p-10 shadow-2xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                    <div class="space-y-4 max-w-2xl">
+                        <div class="inline-block bg-black px-4 py-2 rounded-xl shadow-md mb-1"> 
+                            <img src="La Plata Logo Branco.png" alt="Logo Oficial La Plata Preta" class="h-8 sm:h-9 w-auto object-contain">
+                        </div>
+                        <span class="font-mono text-xs uppercase tracking-[0.3em] text-blood-500 block">// PORTFÓLIO & PARCERIAS DE PALCO</span>
+                        <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white">
+                            Dividindo o palco com a história do CBJr
+                        </h2>
+                        <p class="text-silver-300 text-sm sm:text-base font-light leading-relaxed">
+                            Ao longo de mais de uma década de estrada, a La Plata já dividiu o palco com integrantes das formações originais do Charlie Brown Jr. — tocando ao lado de <strong class="text-white font-semibold">Heitor Gomes</strong> (ex-baixista do CBJr) para um público de <strong class="text-white font-semibold">20 mil pessoas</strong> e também com <strong class="text-white font-semibold">Pinguim Ruas</strong> (baterista do CBJr).
+                        </p>
+                    </div>
+
+                    <div class="lg:w-80 shrink-0 p-6 rounded-2xl bg-obsidian-950/90 border border-white/10 space-y-3">
+                        <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-blood-500 block">ABERTURA DE GRANDES SHOWS</span>
+                        <p class="text-xs text-silver-400">Bandas nacionais com quem já dividimos a noite:</p>
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15 font-display text-sm uppercase tracking-wider text-white">CPM 22</span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15 font-display text-sm uppercase tracking-wider text-white">Raimundos</span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15 font-display text-sm uppercase tracking-wider text-white">Maneva</span>
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15 font-display text-sm uppercase tracking-wider text-white">O Surto</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Formatos de Eventos -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-7 rounded-3xl bg-obsidian-950 border border-white/10 hover:border-blood-600/50 transition">
+                    <div class="w-11 h-11 rounded-2xl bg-blood-600/15 border border-blood-600/40 flex items-center justify-center text-blood-500 mb-5">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl uppercase text-white mb-2">Grandes Festivais</h3>
+                    <p class="text-sm text-silver-300 font-light leading-relaxed">
+                        Presença confirmada em grandes palcos como Maio Musical, Festival de Verão e Festival de Inverno de Indaiatuba, Festa da Uva de Itupeva e Festival Sabores da Terra de Jaguariúna.
+                    </p>
+                </div>
+
+                <div class="p-7 rounded-3xl bg-obsidian-950 border border-white/10 hover:border-blood-600/50 transition">
+                    <div class="w-11 h-11 rounded-2xl bg-blood-600/15 border border-blood-600/40 flex items-center justify-center text-blood-500 mb-5">
+                        <i data-lucide="beer" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl uppercase text-white mb-2">Bares e Pubs</h3>
+                    <p class="text-sm text-silver-300 font-light leading-relaxed">
+                        Atendendo à cena noturna de Indaiatuba e toda a região com estrutura adaptável, som de alta qualidade e repertório sob medida para casas de rock.
+                    </p>
+                </div>
+
+                <div class="p-7 rounded-3xl bg-obsidian-950 border border-white/10 hover:border-blood-600/50 transition">
+                    <div class="w-11 h-11 rounded-2xl bg-blood-600/15 border border-blood-600/40 flex items-center justify-center text-blood-500 mb-5">
+                        <i data-lucide="party-popper" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl uppercase text-white mb-2">Eventos Particulares</h3>
+                    <p class="text-sm text-silver-300 font-light leading-relaxed">
+                        Show completo para aniversários, casamentos, encontros de skate/motos e eventos corporativos que pedem energia e nostalgia do início ao fim.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO: INTEGRANTES OFICIAIS ==================== -->
+    <section id="integrantes" class="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-white/10 bg-obsidian-900/50">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.3em] text-blood-500 block mb-3">// CONHEÇA A BANDA</span>
+                    <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-white">
+                        Integrantes da La Plata
+                    </h2>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <p class="text-silver-400 text-sm max-w-md">
+                        Quatro músicos unidos pela mesma energia de palco, respeito à história e paixão pelo skate rock.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Grid dos 4 Integrantes Oficiais -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+                
+                <!-- 1. VOCALISTA: Rogério Rocha -->
+                <article class="member-card group rounded-3xl bg-obsidian-950 border border-white/10 hover:border-blood-600/60 overflow-hidden flex flex-col shadow-xl transition-all duration-500 reveal">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-obsidian-800">
+                        <img src="L (16)_(2).jpg" 
+                             onerror="this.src='https://placehold.co/600x800/16181F/F8FAFC?text=ROGERIO+ROCHA+-+VOCAL'"
+                             alt="Rogério Rocha — Vocalista da banda La Plata" 
+                             class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/20 to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-blood-600 text-white font-mono text-[10px] font-bold uppercase tracking-widest shadow-lg">
+                            VOCAL
+                        </span>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between -mt-8 relative z-10">
+                        <div>
+                            <h3 class="font-display font-bold text-2xl uppercase text-white tracking-wide">
+                                Rogério Rocha
+                            </h3>
+                            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-blood-500 mt-0.5 mb-3">
+                                Voz & Presença de Palco
+                            </p>
+                            <p class="text-sm text-silver-300 font-light leading-relaxed">
+                                À frente da La Plata, traz entrega visceral nos vocais, interpretação carregada de sentimento e a conexão direta com as letras do Chorão — levantando a galera do começo ao fim do show.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. GUITARRISTA: Danilo Campovilla -->
+                <article class="member-card group rounded-3xl bg-obsidian-950 border border-white/10 hover:border-blood-600/60 overflow-hidden flex flex-col shadow-xl transition-all duration-500 reveal">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-obsidian-800">
+                        <img src="L (14).jpg" 
+                             onerror="this.src='https://placehold.co/600x800/16181F/F8FAFC?text=DANILO+CAMPOVILLA+-+GUITARRA'"
+                             alt="Danilo Campovilla — Guitarrista da banda La Plata" 
+                             class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/20 to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian-950/85 border border-white/20 backdrop-blur-md text-white font-mono text-[10px] font-bold uppercase tracking-widest">
+                            GUITARRA
+                        </span>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between -mt-8 relative z-10">
+                        <div>
+                            <h3 class="font-display font-bold text-2xl uppercase text-white tracking-wide">
+                                Danilo Campovilla
+                            </h3>
+                            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-blood-500 mt-0.5 mb-3">
+                                Riffs, Solos & Distorção
+                            </p>
+                            <p class="text-sm text-silver-300 font-light leading-relaxed">
+                                Responsável pelos riffs marcantes, o peso das distorções e a fidelidade aos timbres que definiram o som clássico de Santos — transitando com precisão entre o peso cru e as melodias limpas.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. BAIXISTA: Anderson Alencar -->
+                <article class="member-card group rounded-3xl bg-obsidian-950 border border-white/10 hover:border-blood-600/60 overflow-hidden flex flex-col shadow-xl transition-all duration-500 reveal">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-obsidian-800">
+                        <img src="L (71)_(2).jpg" 
+                             onerror="this.src='https://placehold.co/600x800/16181F/F8FAFC?text=ANDERSON+ALENCAR+-+BAIXO'"
+                             alt="Anderson Alencar — Baixista da banda La Plata" 
+                             class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/20 to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian-950/85 border border-white/20 backdrop-blur-md text-white font-mono text-[10px] font-bold uppercase tracking-widest">
+                            CONTRABAIXO
+                        </span>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between -mt-8 relative z-10">
+                        <div>
+                            <h3 class="font-display font-bold text-2xl uppercase text-white tracking-wide">
+                                Anderson Alencar
+                            </h3>
+                            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-blood-500 mt-0.5 mb-3">
+                                Groove, Slap & Peso
+                            </p>
+                            <p class="text-sm text-silver-300 font-light leading-relaxed">
+                                Com groove pesado e linhas melódicas inspiradas no legado de Champignon, sustenta a cozinha da banda com sintonia perfeita entre pressão, técnica e balanço.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. BATERISTA: Rick Rigo -->
+                <article class="member-card group rounded-3xl bg-obsidian-950 border border-white/10 hover:border-blood-600/60 overflow-hidden flex flex-col shadow-xl transition-all duration-500 reveal">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-obsidian-800">
+                        <img src="L (66).jpg" 
+                             onerror="this.src='https://placehold.co/600x800/16181F/F8FAFC?text=RICK+RIGO+-+BATERIA'"
+                             alt="Rick Rigo — Baterista da banda La Plata" 
+                             class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/20 to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian-950/85 border border-white/20 backdrop-blur-md text-white font-mono text-[10px] font-bold uppercase tracking-widest">
+                            BATERIA
+                        </span>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between -mt-8 relative z-10">
+                        <div>
+                            <h3 class="font-display font-bold text-2xl uppercase text-white tracking-wide">
+                                Rick Rigo
+                            </h3>
+                            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-blood-500 mt-0.5 mb-3">
+                                Pegada & Dinâmica
+                            </p>
+                            <p class="text-sm text-silver-300 font-light leading-relaxed">
+                                Dita o ritmo explosivo do show com pegada firme e dinâmica precisa, costurando o punk, o hardcore e o rap-rock sem deixar a intensidade cair um segundo sequer.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO: GALERIA DE FOTOS OFICIAIS ==================== -->
+    <section id="galeria" class="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-white/10 bg-obsidian-950">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.3em] text-blood-500 block mb-3">// REGISTROS OFICIAIS</span>
+                    <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-white">
+                        Galeria de Fotos
+                    </h2>
+                </div>
+                <p class="text-silver-400 text-sm max-w-md">
+                    Clique em qualquer foto para ampliar. Ensaios oficiais, retratos e atitude da La Plata.
+                </p>
+            </div>
+
+            <!-- Grid da Galeria -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+                
+                <!-- Foto 1 (Destaque largo) -->
+                <button onclick="openLightbox('8.jpg', 'Formação Oficial — Estúdio')" class="group relative sm:col-span-2 aspect-[16/10] rounded-3xl overflow-hidden bg-obsidian-900 border border-white/10 hover:border-blood-600/60 focus:outline-none">
+                    <img src="8.jpg" alt="La Plata formação completa" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-6">
+                        <span class="font-display text-lg uppercase tracking-wider text-white">Formação Oficial — Estúdio</span>
+                        <span class="p-2.5 rounded-full bg-blood-600 text-white"><i data-lucide="maximize-2" class="w-4 h-4"></i></span>
+                    </div>
+                </button>
+
+                <!-- Foto 2 -->
+                <button onclick="openLightbox('2.jpg', 'La Plata Ao Vivo')" class="group relative aspect-[4/5] sm:aspect-auto rounded-3xl overflow-hidden bg-obsidian-900 border border-white/10 hover:border-blood-600/60 focus:outline-none">
+                    <img src="2.jpg" alt="La Plata registro 2" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-6">
+                        <span class="font-display text-lg uppercase tracking-wider text-white"></span>
+                        <span class="p-2.5 rounded-full bg-blood-600 text-white"><i data-lucide="maximize-2" class="w-4 h-4"></i></span>
+                    </div>
+                </button>
+
+                <!-- Foto 3 -->
+                <button onclick="openLightbox('1.jpg', 'La Plata Ao Vivo')" class="group relative aspect-[4/5] rounded-3xl overflow-hidden bg-obsidian-900 border border-white/10 hover:border-blood-600/60 focus:outline-none">
+                    <img src="1.jpg" alt="La Plata registro 3" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-6">
+                        <span class="font-display text-lg uppercase tracking-wider text-white"></span>
+                        <span class="p-2.5 rounded-full bg-blood-600 text-white"><i data-lucide="maximize-2" class="w-4 h-4"></i></span>
+                    </div>
+                </button>
+
+                <!-- Foto 4 -->
+                <button onclick="openLightbox('4.jpg', 'La Plata Ao Vivo')" class="group relative aspect-[4/5] rounded-3xl overflow-hidden bg-obsidian-900 border border-white/10 hover:border-blood-600/60 focus:outline-none">
+                    <img src="4.jpg" alt="La Plata registro 4" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-6">
+                        <span class="font-display text-lg uppercase tracking-wider text-white"></span>
+                        <span class="p-2.5 rounded-full bg-blood-600 text-white"><i data-lucide="maximize-2" class="w-4 h-4"></i></span>
+                    </div>
+                </button>
+
+                <!-- Foto 5 -->
+                <button onclick="openLightbox('5.jpg', 'La Plata Ao Vivo')" class="group relative aspect-[4/5] rounded-3xl overflow-hidden bg-obsidian-900 border border-white/10 hover:border-blood-600/60 focus:outline-none">
+                    <img src="5.jpg" alt="La Plata registro 5" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-6">
+                        <span class="font-display text-lg uppercase tracking-wider text-white"></span>
+                        <span class="p-2.5 rounded-full bg-blood-600 text-white"><i data-lucide="maximize-2" class="w-4 h-4"></i></span>
+                    </div>
+                </button>
+
+                <!-- Foto 6 -->
+                <button onclick="openLightbox('6.jpg', 'La Plata Ao Vivo')" class="group relative aspect-[16/11] rounded-3xl overflow-hidden bg-obsidian-900 border border-white/10 hover:border-blood-600/60 focus:outline-none">
+                    <img src="6.jpg" alt="La Plata registro 6" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-6">
+                        <span class="font-display text-lg uppercase tracking-wider text-white"></span>
+                        <span class="p-2.5 rounded-full bg-blood-600 text-white"><i data-lucide="maximize-2" class="w-4 h-4"></i></span>
+                    </div>
+                </button>
+
+                <!-- Foto 7 (Destaque largo) -->
+                <button onclick="openLightbox('7.jpg', 'La Plata Ao Vivo')" class="group relative sm:col-span-2 aspect-[16/9] rounded-3xl overflow-hidden bg-obsidian-900 border border-white/10 hover:border-blood-600/60 focus:outline-none">
+                    <img src="7.jpg" alt="La Plata registro 7" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-6">
+                        <span class="font-display text-lg uppercase tracking-wider text-white"></span>
+                        <span class="p-2.5 rounded-full bg-blood-600 text-white"><i data-lucide="maximize-2" class="w-4 h-4"></i></span>
+                    </div>
+                </button>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO: CONTATO DIRETO ==================== -->
+    <section id="contato" class="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-white/10 bg-obsidian-900/60">
+        <div class="max-w-5xl mx-auto reveal">
+            
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="font-mono text-xs uppercase tracking-[0.3em] text-blood-500 block mb-3">// CANAIS OFICIAIS</span>
+                <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-white leading-tight">
+                    Fale Direto com a La Plata
+                </h2>
+                <p class="text-silver-300 text-sm sm:text-base font-light leading-relaxed mt-4">
+                    Leve o tributo mais fiel e energético ao Charlie Brown Jr. para sua casa de shows, festival ou evento. Clique abaixo para falar direto conosco:
+                </p>
+            </div>
+
+            <!-- Dois Cards Grandes: WhatsApp e Instagram -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                
+                <!-- Card WhatsApp -->
+                <a href="#" target="_blank" rel="noopener" class="js-whatsapp-booking group p-8 sm:p-10 rounded-3xl bg-obsidian-950 border border-white/10 hover:border-emerald-500/70 flex flex-col justify-between transition-all duration-300 shadow-2xl hover:-translate-y-1.5">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+                                <i data-lucide="message-circle" class="w-7 h-7"></i>
+                            </div>
+                            <span class="font-mono text-[11px] uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full">
+                                Resposta Rápida
+                            </span>
+                        </div>
+
+                        <h3 class="font-display font-bold text-3xl uppercase text-white">WhatsApp</h3>
+                        <p class="text-sm text-silver-300 font-light leading-relaxed mt-2">
+                            Orçamentos, consulta de datas disponíveis e informações para contratar o show da La Plata.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 pt-5 border-t border-white/10 flex items-center justify-between text-emerald-400 font-bold text-xs uppercase tracking-[0.18em]">
+                        <span>Iniciar conversa agora</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- Card Instagram -->
+                <a href="#" target="_blank" rel="noopener" class="js-instagram-link group p-8 sm:p-10 rounded-3xl bg-obsidian-950 border border-white/10 hover:border-blood-600/70 flex flex-col justify-between transition-all duration-300 shadow-2xl hover:-translate-y-1.5">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-blood-600/15 border border-blood-600/30 text-blood-500 flex items-center justify-center group-hover:bg-blood-600 group-hover:text-white transition-colors">
+                                <i data-lucide="instagram" class="w-7 h-7"></i>
+                            </div>
+                            <span class="font-mono text-[11px] uppercase tracking-widest text-blood-400 bg-blood-600/10 px-3 py-1 rounded-full">
+                                @laplatacbjr
+                            </span>
+                        </div>
+
+                        <h3 class="font-display font-bold text-3xl uppercase text-white">Instagram Oficial</h3>
+                        <p class="text-sm text-silver-300 font-light leading-relaxed mt-2">
+                            Acompanhe trechos ao vivo, fotos oficiais, ensaios, bastidores da estrada e novidades da banda.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 pt-5 border-t border-white/10 flex items-center justify-between text-blood-500 font-bold text-xs uppercase tracking-[0.18em]">
+                        <span>Seguir no Instagram</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BOTÃO FLUTUANTE WHATSAPP ==================== -->
+    <a href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" class="js-whatsapp-booking fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center shadow-[0_8px_30px_rgba(16,185,129,0.5)] hover:scale-110 transition-all duration-300">
+        <i data-lucide="message-circle" class="w-7 h-7"></i>
+    </a>
+
+    <!-- ==================== MODAL LIGHTBOX DA GALERIA ==================== -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian-950/95 backdrop-blur-xl">
+        <button onclick="closeLightbox()" aria-label="Fechar foto" class="absolute top-6 right-6 p-3 rounded-full bg-white/10 hover:bg-blood-600 text-white transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <div onclick="event.stopPropagation()" class="max-w-4xl w-full flex flex-col items-center">
+            <img id="lightbox-img" src="" alt="Foto ampliada" class="max-h-[80vh] w-auto rounded-2xl border border-white/15 shadow-2xl object-contain">
+            <p id="lightbox-caption" class="mt-4 font-display text-lg uppercase tracking-wider text-silver-200"></p>
+        </div>
+    </div>
+
+    <!-- ==================== RODAPÉ ==================== -->
+    <footer class="border-t border-white/10 bg-obsidian-950 py-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-center sm:text-left">
+                <img src="La Plata Logo Branco.png" alt="Logo Oficial La Plata" class="h-8 w-auto object-contain">
+                <span class="hidden sm:inline text-silver-600">•</span>
+                <span class="font-mono text-xs text-silver-400">Tributo Charlie Brown Jr. • Indaiatuba - SP • Desde 2013.</span>
+            </div>
+
+            <div class="font-mono text-xs text-silver-500">
+                © 2026 Banda La Plata. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== NOTIFICAÇÃO TOAST ==================== -->
+    <div id="toast" class="fixed bottom-6 left-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-obsidian-800/95 border border-blood-600/50 backdrop-blur-xl shadow-2xl text-sm text-white">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-blood-500 shrink-0"></i>
+            <span id="toast-message">Mensagem</span>
+        </div>
+    </div>
+
+    <!-- Ancoragem do JavaScript externo -->
+    <script src="script.js"></script>
+</body>
+</html>
